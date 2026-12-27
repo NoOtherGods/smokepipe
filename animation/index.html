@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>When the Prophet Comes to Town</title>
+<style>@font-face{font-family:Cinzel;font-weight:700;src:url(node_modules/@fontsource/cinzel/files/cinzel-latin-700-normal.woff2)}@font-face{font-family:Cinzel;font-weight:900;src:url(node_modules/@fontsource/cinzel/files/cinzel-latin-900-normal.woff2)}@font-face{font-family:Rajdhani;font-weight:600;src:url(node_modules/@fontsource/rajdhani/files/rajdhani-latin-600-normal.woff2)}@font-face{font-family:Rajdhani;font-weight:700;src:url(node_modules/@fontsource/rajdhani/files/rajdhani-latin-700-normal.woff2)}
+body{margin:0;background:#000;height:100vh;display:grid;place-items:center}canvas{max-width:100vw;max-height:100vh}</style>
+<canvas id="c"></canvas><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import {makeShow} from './show.js';
+await Promise.all(['700 20px Cinzel','900 20px Cinzel','600 20px Rajdhani','700 20px Rajdhani'].map(f=>document.fonts.load(f)));
+const j=u=>fetch(u).then(r=>r.json());const c=document.getElementById('c');
+const S=await makeShow(c,{timeline:await j('timeline.json'),script:await j('script.json'),mouth:await j('build/mouth.json')});
+window.show=S;window.grab=(t,q=.93)=>{S.frame(t);return c.toDataURL('image/jpeg',q).slice(23)};
+if(!location.search.includes('render')){S.frame(3.5);const a=new Audio('build/mix.wav');c.onclick=()=>a.paused?a.play():a.pause();(function f(){if(!a.paused)S.frame(a.currentTime);requestAnimationFrame(f)})()}
+window.ok=1;
+</script>
